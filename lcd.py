@@ -26,9 +26,8 @@ LRC_FOLDER = "./lyrics"
 
 last_track_id = None
 
-def find_lrc_file(track_name, artist_name):
-    """Look for a .lrc file matching the track. You control naming,
-    e.g. 'lyrics/Bohemian Rhapsody - Queen.lrc'"""
+def find_lrc_file(artist_name, track_name):
+
     expected_name = f"{artist_name} - {track_name}.lrc"
     path = os.path.join(LRC_FOLDER, expected_name)
     if os.path.exists(path):
@@ -82,12 +81,12 @@ while True:
                 track_name = playback['item']['name']
                 artist_name = playback['item']['artists'][0]['name']
 
-                lrc_path = find_lrc_file(track_name, artist_name)
+                lrc_path = find_lrc_file(artist_name, track_name)
                 if lrc_path:
                     lyrics = parse_lrc(lrc_path)
                     send_lyrics_to_arduino(lyrics)
                 else:
-                    print(f"No LRC file found for {track_name} - {artist_name}")
+                    print(f"No LRC file found for {artist_name} - {track_name}")
                     ser.write(b"NOLRC\n")
 
                 last_track_id = track_id
