@@ -63,11 +63,11 @@ Create a `lyrics/` folder next to the Python script. Add `.lrc` files named to m
 
 ```
 lyrics/
-  Bohemian Rhapsody - Queen.lrc
-  Numb - Linkin Park.lrc
+  queen - bohemian rhapsody.lrc
+  wave to earth - heaven and hell.lrc
 ```
 
-Only standard line-level LRC format is supported in v1:
+Only standard line-level LRC format is supported in v1 (Lyricsify):
 
 ```
 [00:18.08]Do you need to judge?
@@ -95,13 +95,13 @@ Play a song on Spotify — if a matching `.lrc` file is found, lyrics should sta
 .
 ├── spotify_bridge.py      # Polls Spotify, parses LRC, sends data over serial
 ├── lyrics_display.ino     # Receives serial data, displays synced lyrics on LCD
-└── lyrics/                # Your .lrc files, named "Track - Artist.lrc"
+└── lyrics/                # Your .lrc files, named "artist - track.lrc"
 ```
 
 ## Known limitations (v1)
 
 - **Line-level only.** Long lyric lines are truncated to fit the 16-character display width.
-- **Filename matching only.** Track-to-lyric matching relies on exact `"Track - Artist.lrc"` naming; no fuzzy matching or ID3-tag lookup.
+- **Filename matching only.** Track-to-lyric matching relies on exact `"artist - track.lrc"` naming
 - **No SD card support.** All lyric files must live on the PC running the Python script; the Arduino has no persistent storage of its own.
 - **Single serial connection.** The Arduino IDE Serial Monitor and the Python script can't be open at the same time.
 - **~1 second polling interval.** This is a Spotify API-friendly default; extrapolation smooths the display between polls, but actual sync accuracy is bounded by this interval plus network latency.
