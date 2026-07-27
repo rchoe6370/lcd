@@ -42,7 +42,7 @@ No SD card, WiFi module, or additional hardware is required for v1 — everythin
 
 ### 2. Configure the Python script
 
-Edit `spotify_bridge.py`:
+Edit `lcd.py`:
 
 ```python
 SPOTIPY_CLIENT_ID = "your_client_id"
@@ -77,14 +77,14 @@ Only standard line-level LRC format is supported in v1 (Lyricsify):
 
 ### 4. Upload the Arduino sketch
 
-Open `lyrics_display.ino` in the Arduino IDE, adjust the `LiquidCrystal` pin numbers to match your wiring, and upload it to the board.
+Open `lcd.ino` in the Arduino IDE, adjust the `LiquidCrystal` pin numbers to match your wiring, and upload it to the board.
 
 ### 5. Run it
 
 Close the Arduino IDE's Serial Monitor (only one program can hold the serial port at a time), then run:
 
 ```
-python spotify_bridge.py
+python lcd.py
 ```
 
 Play a song on Spotify — if a matching `.lrc` file is found, lyrics should start appearing on the LCD in sync with playback.
@@ -93,8 +93,8 @@ Play a song on Spotify — if a matching `.lrc` file is found, lyrics should sta
 
 ```
 .
-├── spotify_bridge.py      # Polls Spotify, parses LRC, sends data over serial
-├── lyrics_display.ino     # Receives serial data, displays synced lyrics on LCD
+├── lcd.py      # Polls Spotify, parses LRC, sends data over serial
+├── lcd.ino     # Receives serial data, displays synced lyrics on LCD
 └── lyrics/                # Your .lrc files, named "artist - track.lrc"
 ```
 
