@@ -6,26 +6,25 @@ import time
 import re
 import os
 
+load_dotenv()
+
 SPOTIPY_CLIENT_ID = os.getenv("SPOTIPY_CLIENT_ID")
 SPOTIPY_CLIENT_SECRET = os.getenv("SPOTIPY_CLIENT_SECRET")
 SPOTIPY_REDIRECT_URI = os.getenv("SPOTIFY_REDIRECT_URI")
 
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
-    client_id=SPOTIPY_CLIENT_ID,
-    client_secret=SPOTIPY_CLIENT_SECRET,
-    redirect_uri=SPOTIPY_REDIRECT_URI,
-    scope="user-read-currently-playing user-read-playback-state"
+    client_id = SPOTIPY_CLIENT_ID,
+    client_secret = SPOTIPY_CLIENT_SECRET,
+    redirect_uri = SPOTIPY_REDIRECT_URI,
+    scope = "user-read-currently-playing user-read-playback-state"
 ))
 
-# --- Serial connection to Arduino ---
 ser = serial.Serial('COM3', 115200, timeout=1)
-time.sleep(2)  # give Arduino time to reset after serial connects
+time.sleep(2) 
 
-# --- Where your .lrc files live ---
 LRC_FOLDER = "./lyrics"
 
 last_track_id = None
-
 
 def find_lrc_file(track_name, artist_name):
     """Look for a .lrc file matching the track. You control naming,
@@ -36,11 +35,10 @@ def find_lrc_file(track_name, artist_name):
         return path
     return None
 
-
 def parse_lrc(path):
-    """Reads an LRC file and returns a list of (ms_timestamp, text) tuples."""
+
     lyrics = []
-    # LRC line format: [mm:ss.xx]Some lyric text
+  
     pattern = re.compile(r"\[(\d+):(\d+)\.(\d+)\](.*)")
 
     with open(path, "r", encoding="utf-8") as f:
@@ -57,23 +55,20 @@ def parse_lrc(path):
 
     return lyrics
 
-
 def send_lyrics_to_arduino(lyrics):
-    """Streams parsed lyric lines to Arduino as a batch."""
+
     ser.write(b"LRCSTART\n")
-    time.sleep(0.05)  # tiny pause so Arduino isn't overwhelmed
+    time.sleep(0.05) 
 
     for timestamp_ms, text in lyrics:
-        # Strip any pipe characters from lyric text so they don't
-        # break our '|' delimiter
+       
         safe_text = text.replace("|", "")
         line = f"LYRIC:{timestamp_ms}|{safe_text}\n"
         ser.write(line.encode())
-        time.sleep(0.02)  # small delay avoids overflowing Arduino's serial buffer
+        time.sleep(0.02)  
 
     ser.write(b"LRCEND\n")
     print(f"Sent {len(lyrics)} lyric lines to Arduino")
-
 
 while True:
     try:
